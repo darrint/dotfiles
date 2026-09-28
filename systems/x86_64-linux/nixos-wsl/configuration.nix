@@ -26,6 +26,9 @@
   darrint.user.extraGroups = [ "docker" ];
   # Existing WSL account is uid 1001; HM activation fails if config expects 1000
   darrint.user.uid = 1001;
+  # Start darrint's systemd user services (the officeagent3 stack) when the
+  # WSL VM boots, rather than waiting for the first terminal to log in.
+  users.users.darrint.linger = true;
 
   darrint.netbird.useRoutingFeatures = "none";
   darrint.netbird.useUserSpaceWireguard = true;
