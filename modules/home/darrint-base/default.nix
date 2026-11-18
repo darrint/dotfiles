@@ -14,12 +14,23 @@
     pkgs.wget
     pkgs.strace
     pkgs.python3
+    pkgs.nodejs # Claude Code plugin hooks (ponytail) run `node`
     pkgs.jq
     pkgs.curl
     pkgs.cachix
     pkgs.uv
     inputs.numtide-ai-tools.packages.${pkgs.stdenv.hostPlatform.system}.herdr
   ];
+
+  xdg.configFile."herdr/config.toml".source = (pkgs.formats.toml {}).generate "herdr-config.toml" {
+    onboarding = false;
+    keys = {
+      previous_tab = ["prefix+p" "alt+left"];
+      next_tab = ["prefix+n" "alt+right"];
+      previous_workspace = ["alt+up"];
+      next_workspace = ["alt+down"];
+    };
+  };
 
   # Let Home Manager install and manage itself.
   programs.bash.enable = true;
