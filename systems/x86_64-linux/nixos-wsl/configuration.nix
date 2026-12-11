@@ -13,6 +13,10 @@
   wsl.defaultUser = "darrint";
   wsl.wslConf.interop.appendWindowsPath = false;
   wsl.useWindowsDriver = true;
+
+  # Python webbrowser (aws, gh) only splits BROWSER into command+args when it
+  # contains %s. Absolute path: appendWindowsPath is false, and wslview is gone.
+  environment.variables.BROWSER = "/mnt/c/Windows/System32/rundll32.exe url.dll,FileProtocolHandler %s";
   virtualisation.docker.enable = true;
 
   # This value determines the NixOS release from which the default
