@@ -3,13 +3,16 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 # NixOS-WSL specific options are documented on the NixOS-WSL repository:
 # https://github.com/nix-community/NixOS-WSL
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     inputs.nixos-wsl.nixosModules.default
   ];
 
   wsl.enable = true;
+  # WSL 2.9.8+ generates wsl-mnt-guard.service with ExecStart=/bin/true.
+  # This pin of NixOS-WSL does not ship that path, so switch exits 4.
+  wsl.extraBin = [ { src = "${pkgs.coreutils}/bin/true"; } ];
   wsl.defaultUser = "darrint";
   wsl.wslConf.interop.appendWindowsPath = false;
   wsl.useWindowsDriver = true;
