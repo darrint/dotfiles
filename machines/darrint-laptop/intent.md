@@ -18,13 +18,19 @@ Distilled from live Omarchy (`~` + packages) and the old NixOS/home-manager conf
 - Monitor / GDK scale **1** (not Omarchy’s default 2 / auto)
 - Clock format `dddd h:mm AP`
 - git user `Darrin Thompson <darrint@fastmail.com>` + `gh` credential helper
-- mise: `gh`, `opencode`, `codex` at latest; `node` 26.8.1
+- mise user file (`~/.config/mise/config.toml`): `uv` at latest, and `grok` disabled. Omarchy’s `/etc/mise` still provides `gh`, `opencode`, `codex`, and `node` at latest (`node` was 26.13.1 on 2026-12-08). The old user pins (`node` 26.8.1, plus `gh` / `opencode` / `codex`) were not in the live file.
+
+## Grok CLI
+
+The terminal `grok` is the unified Grok Build CLI (2.x), not the legacy mise 1.0 channel and not the desktop `grok-bot` package. See `grok-cli.md`.
 
 ## Already provided by Omarchy (do not re-install unless missing)
 
 Pipewire+JACK, NetworkManager, cups/avahi-ish printing stack, docker+compose, nvidia-580xx, intel media, limine, localsend, obsidian, pinta, libreoffice, lazygit, starship, zoxide, fzf, fd, ripgrep, btop, nvim (LazyVim via `omarchy-nvim`), terminals, Hyprland.
 
 FRC Java/C++: WPILib 2026.2.1 + PathPlanner + Choreo are installed. See `frc.md`. Phoenix Tuner X has no Linux build.
+
+NetBird client: AUR `netbird-bin`, systemd `netbird@netbird`. Self-hosted management at `https://nb.thompsons.space`. See `netbird.md`. Do not restore leftover `~/.config/netbird/` state.
 
 Docker is installed but the service was **disabled** at last capture. Enable only if wanted:
 
@@ -50,7 +56,7 @@ Install with Omarchy commands where they exist; otherwise `omarchy pkg add`.
 
 Still desired from NixOS but **no Omarchy installer** — add with `omarchy pkg add` / AUR when needed:
 
-- NetBird peer (old module `darrint.netbird`; leftover `~/.config/netbird/` exists, do not copy state)
+- grok-bot
 - grok-bot
 - awscli + aws-vault + session-manager-plugin
 - kubectl, helm, kubectx, argocd, telepresence

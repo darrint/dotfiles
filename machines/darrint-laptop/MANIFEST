@@ -1,5 +1,6 @@
 # Paths relative to $HOME that this machine profile overlays.
 # Capture copies these from ~ into overlay/. Restore copies overlay/ back to ~.
+.config/hypr/bindings.lua
 .config/hypr/input.lua
 .config/hypr/monitors.lua
 .config/omarchy/shell.json

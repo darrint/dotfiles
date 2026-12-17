@@ -15,6 +15,8 @@ Do not manage this machine with the NixOS flake. Omarchy owns `/usr/share/omarch
 | `CAPTURE.md` | Agent playbook to snapshot the live machine |
 | `RESTORE.md` | Agent playbook after a fresh Omarchy install |
 | `frc.md` | WPILib / PathPlanner / Choreo install on this Omarchy host |
+| `grok-cli.md` | Unified Grok Build CLI (2.x), kept ahead of Omarchy’s mise pin |
+| `netbird.md` | Self-hosted NetBird client + SSH |
 
 Copy files. Do not symlink `~/.config` into git. `omarchy refresh` and updates expect real files under `~/.config`.
 

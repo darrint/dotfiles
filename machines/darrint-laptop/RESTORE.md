@@ -39,6 +39,8 @@ gh auth login
 
 `git` credential helper expects `gh` on `PATH` (mise shims).
 
+The overlay disables mise’s `grok` tool. Install the unified CLI after that, or `grok` is missing. Follow `grok-cli.md`.
+
 ## 4. Optional extras (from `intent.md`)
 
 Ask before installing. Suggested Omarchy commands:
@@ -60,7 +62,9 @@ sudo systemctl enable --now docker
 sudo usermod -aG docker darrint
 ```
 
-Everything else (NetBird, cloud CLIs, zellij, creative apps, emulators) is listed in `intent.md` — install with `omarchy pkg add` / `omarchy pkg aur add` when needed.
+NetBird (self-hosted): follow `netbird.md`.
+
+Everything else (cloud CLIs, zellij, creative apps, emulators) is listed in `intent.md` — install with `omarchy pkg add` / `omarchy pkg aur add` when needed.
 
 ## 5. Secrets (manual)
 
