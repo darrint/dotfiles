@@ -27,7 +27,7 @@
   darrint.podman.enable = true;
   darrint.netbird.useRoutingFeatures = "both";
   darrint.pocket-id.enable = true;
-  darrint.hermes-agent.enable = true;
+  darrint.hermes-agent.enable = false;
 
   system.autoUpgrade.allowReboot = true;
   system.autoUpgrade.rebootWindow = {

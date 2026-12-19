@@ -26,30 +26,6 @@ in {
           reverse_proxy http://127.0.0.1:1411
         '';
       };
-      "he.thompsons.space" = {
-        logFormat = accessLog "he.thompsons.space";
-        extraConfig = ''
-          handle /oauth2/* {
-          	reverse_proxy http://127.0.0.1:4180
-          }
-          handle {
-          	forward_auth http://127.0.0.1:4180 {
-          		uri /oauth2/auth
-          		copy_headers X-Auth-Request-User X-Auth-Request-Email
-          		@error status 401 403
-          		handle_response @error {
-          			redir * /oauth2/start?rd={scheme}://{host}{uri}
-          		}
-          	}
-          	reverse_proxy http://127.0.0.1:9119 {
-          		header_up Host 127.0.0.1:9119
-          		header_up Origin http://127.0.0.1:9119
-          		header_up -X-Forwarded-For
-          		header_up -X-Forwarded-Host
-          	}
-          }
-        '';
-      };
       "cs.thompsons.space".logFormat = accessLog "cs.thompsons.space";
       "thompsons.space" = {
         logFormat = accessLog "thompsons.space";
