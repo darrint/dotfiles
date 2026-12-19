@@ -13,6 +13,7 @@
     ./jellyfin.nix
     ./terraria.nix
     ./chore-stars.nix
+    ./netmon.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
