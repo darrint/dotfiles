@@ -29,10 +29,12 @@
   darrint.pocket-id.enable = true;
   darrint.hermes-agent.enable = false;
 
+  home-manager.backupFileExtension = "hm-backup";
+
   system.autoUpgrade.allowReboot = true;
   system.autoUpgrade.rebootWindow = {
-    lower = "03:00";
-    upper = "05:00";
+    lower = "02:00";
+    upper = "04:00";
   };
 
   nix.gc = {
